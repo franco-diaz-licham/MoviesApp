@@ -152,6 +152,5 @@ public static class SeedData
         public List<int> GenreIds { get; set; } = new();
         public DateTime CreatedOn { get; set; }
     }
-
 }
 

@@ -1,4 +1,6 @@
-﻿namespace backendTests.Infrastructure;
+﻿using backend.src.Application.Services;
+
+namespace backendTests.Infrastructure;
 
 public class TheatreServiceTests
 {

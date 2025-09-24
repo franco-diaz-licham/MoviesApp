@@ -18,13 +18,13 @@ function TestFormWrapper(props: any) {
 }
 
 describe("SwitchField", () => {
-    test("Test 1: Renders the label and input", () => {
+    test("Renders the label and input", () => {
         render(<TestFormWrapper id="active" label="Is Active" required className="mb-3" />);
         expect(screen.getByLabelText(/is active/i)).toBeInTheDocument();
         expect(screen.getByRole("checkbox")).toBeInTheDocument();
     });
 
-    test("Test 2: Applies 'is-invalid' when required and not checked on submit", async () => {
+    test("Applies 'is-invalid' when required and not checked on submit", async () => {
         const user = userEvent.setup();
         render(<TestFormWrapper id="active" label="Is Active" required />);
         await user.click(screen.getByRole("button", { name: /submit/i }));
@@ -33,7 +33,7 @@ describe("SwitchField", () => {
         expect(screen.getByText("Is Active is required")).toBeInTheDocument();
     });
 
-    test("Test 3: Does not apply 'is-invalid' when checked", async () => {
+    test("Does not apply 'is-invalid' when checked", async () => {
         const user = userEvent.setup();
         render(<TestFormWrapper id="active" label="Is Active" required />);
         const input = screen.getByRole("checkbox");
@@ -43,12 +43,12 @@ describe("SwitchField", () => {
         expect(input).not.toHaveClass("is-invalid");
     });
 
-    test("Test 4: Includes asterisk in label if required", () => {
+    test("Includes asterisk in label if required", () => {
         render(<TestFormWrapper id="active" label="Is Active" required />);
         expect(screen.getByText(/is active \*/i)).toBeInTheDocument();
     });
 
-    test("Test 5: Uses the provided className wrapper", () => {
+    test("Uses the provided className wrapper", () => {
         render(<TestFormWrapper id="active" label="Is Active" required className="mb-3" />);
         expect(screen.getByRole("checkbox").closest("div")?.parentElement).toHaveClass("mb-3");
     });

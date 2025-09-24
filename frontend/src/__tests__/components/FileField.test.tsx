@@ -22,7 +22,7 @@ function TestFormWrapper(props: any) {
 describe("FileField", () => {
     afterEach(() => jest.clearAllMocks());
 
-    test("Test 1: Renders label and default image", () => {
+    test("Renders label and default image", () => {
         render(<TestFormWrapper id="photo" label="Profile Image" height={100} width={100} errors={{}} />);
         expect(screen.getByLabelText(/profile image/i)).toBeInTheDocument();
         const img = screen.getByAltText(/preview/i) as HTMLImageElement;
@@ -30,7 +30,7 @@ describe("FileField", () => {
         expect(img.src).toMatch(/genericUser/);
     });
 
-    test("Test 2: Renders with provided imageUrl", () => {
+    test("Renders with provided imageUrl", () => {
         const customUrl = "https://www.cloudinary.com/100";
         render(<TestFormWrapper id="photo" label="Profile Image" height={100} width={100} imageUrl={customUrl} errors={{}} />);
         const img = screen.getByAltText(/preview/i) as HTMLImageElement;

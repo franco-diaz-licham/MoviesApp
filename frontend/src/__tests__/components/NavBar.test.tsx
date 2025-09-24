@@ -13,7 +13,7 @@ import { MemoryRouter } from "react-router-dom";
 describe("NavBar", () => {
     afterEach(() => jest.clearAllMocks());
 
-    test("Test 1: Renders all navigation links", () => {
+    test("Renders all navigation links", () => {
         (useAuth as jest.Mock).mockReturnValue({ currentUser: null });
         render(<NavBar />, { wrapper: MemoryRouter });
 
@@ -24,7 +24,7 @@ describe("NavBar", () => {
         expect(screen.getByRole("link", { name: /genres/i })).toBeInTheDocument();
     });
 
-    test("Test 2: Shows Login when user is not logged in", () => {
+    test("Shows Login when user is not logged in", () => {
         (useAuth as jest.Mock).mockReturnValue({ currentUser: null });
         render(<NavBar />, { wrapper: MemoryRouter });
 
@@ -33,7 +33,7 @@ describe("NavBar", () => {
         expect(loginLink).toHaveAttribute("href", "/login");
     });
 
-    test("Test 3: Shows Logout when user is logged in", () => {
+    test("Shows Logout when user is logged in", () => {
         const logoutMock = jest.fn();
         (useAuth as jest.Mock).mockReturnValue({ currentUser: { name: "Franco" }, logout: logoutMock });
         render(<NavBar />, { wrapper: MemoryRouter });
@@ -44,7 +44,7 @@ describe("NavBar", () => {
         expect(logoutMock).toHaveBeenCalled();
     });
 
-    test("Test 4: Toggles navbar collapse", () => {
+    test("Toggles navbar collapse", () => {
         (useAuth as jest.Mock).mockReturnValue({ currentUser: null });
         render(<NavBar />, { wrapper: MemoryRouter });
         const toggler = screen.getByRole("button", { name: /toggle navigation/i });

@@ -60,7 +60,7 @@ function TestWrapper() {
 }
 
 describe("MultiSelectField (Integration)", () => {
-    test("Test 1: Renders correctly with label and options", () => {
+    test("Renders correctly with label and options", () => {
         render(<TestWrapper />);
         expect(screen.getByLabelText(/genres/i)).toBeInTheDocument();
         expect(screen.getByText("-- Select genres --")).toBeInTheDocument();
@@ -68,14 +68,14 @@ describe("MultiSelectField (Integration)", () => {
         expect(screen.getByText("Drama")).toBeInTheDocument();
     });
 
-    test("Test 2: Adds a selected genre on change", () => {
+    test("Adds a selected genre on change", () => {
         render(<TestWrapper />);
         const select = screen.getByLabelText(/genres/i);
         fireEvent.change(select, { target: { value: "1" } });
         expect(screen.getByTestId("badge")).toHaveTextContent("Action");
     });
 
-    test("Test 3: Prevents duplicate genre selections", () => {
+    test("Prevents duplicate genre selections", () => {
         render(<TestWrapper />);
         const select = screen.getByLabelText(/genres/i);
         fireEvent.change(select, { target: { value: "1" } });
@@ -84,7 +84,7 @@ describe("MultiSelectField (Integration)", () => {
         expect(badges.length).toBe(1);
     });
 
-    test("Test 4: Removes a genre when badge is clicked", () => {
+    test("Removes a genre when badge is clicked", () => {
         render(<TestWrapper />);
         const select = screen.getByLabelText(/genres/i);
         fireEvent.change(select, { target: { value: "1" } });
@@ -99,14 +99,14 @@ describe("MultiSelectField (Integration)", () => {
         expect(badges[0]).toHaveTextContent("Drama");
     });
 
-    test("Test 5: Shows validation error on submit if none selected", async () => {
+    test("Shows validation error on submit if none selected", async () => {
         const user = userEvent.setup();
         render(<TestWrapper />);
         await user.click(screen.getByRole("button", { name: /submit/i }));
         expect(await screen.findByText(/at least one genre is required/i)).toBeInTheDocument();
     });
 
-    test("Test 6: Passes validation when at least one genre is selected", async () => {
+    test("Passes validation when at least one genre is selected", async () => {
         const user = userEvent.setup();
         render(<TestWrapper />);
         const select = screen.getByLabelText(/genres/i);
