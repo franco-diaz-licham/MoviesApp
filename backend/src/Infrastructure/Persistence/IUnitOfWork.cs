@@ -1,5 +1,4 @@
-﻿
-namespace backend.src.Infrastructure.Persistence;
+﻿namespace backend.src.Infrastructure.Persistence;
 
 public interface IUnitOfWork
 {

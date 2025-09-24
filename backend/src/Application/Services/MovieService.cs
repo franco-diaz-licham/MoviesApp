@@ -1,4 +1,4 @@
-﻿namespace backend.src.Infrastructure.Services;
+﻿namespace backend.src.Application.Services;
 
 public class MovieService : IMovieService
 {

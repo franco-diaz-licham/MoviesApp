@@ -25,26 +25,26 @@ describe("SearchHeader", () => {
             </BrowserRouter>
         );
 
-    test("Test 1: renders title and input field", () => {
+    test("renders title and input field", () => {
         renderComponent();
         expect(screen.getByText("Test Items")).toBeInTheDocument();
         expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
     });
 
-    test("Test 2: calls onSearch with filtered results", () => {
+    test("calls onSearch with filtered results", () => {
         renderComponent();
         const input = screen.getByPlaceholderText("Search...");
         fireEvent.change(input, { target: { value: "t" } });
         expect(onSearch).toHaveBeenCalledWith([{ id: 2, name: "Beta" }]);
     });
 
-    test("Test 3: renders 'Add' button with correct link", () => {
+    test("renders 'Add' button with correct link", () => {
         renderComponent();
         const link = screen.getByRole("link", { name: /add/i });
         expect(link).toHaveAttribute("href", "/items/");
     });
 
-    test("Test 4: search is case-insensitive", () => {
+    test("search is case-insensitive", () => {
         renderComponent();
         const input = screen.getByPlaceholderText("Search...");
         fireEvent.change(input, { target: { value: "GAMMA" } });

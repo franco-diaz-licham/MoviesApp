@@ -1,4 +1,6 @@
-﻿namespace backend.Configuration;
+﻿using backend.src.Application.Services;
+
+namespace backend.Configuration;
 
 public static class AppServices
 {

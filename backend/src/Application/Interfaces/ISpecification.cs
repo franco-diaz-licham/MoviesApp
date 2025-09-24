@@ -1,4 +1,4 @@
-﻿namespace backend.src.Domain.Interfaces;
+﻿namespace backend.src.Application.Interfaces;
 
 public interface ISpecification<T>
 {

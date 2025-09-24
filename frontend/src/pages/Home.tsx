@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import website from "../assets/websitePreview.png";
 
 /** Main home page. */
 export default function Home() {
@@ -88,7 +89,7 @@ export default function Home() {
                     </ul>
                 </div>
                 <div className="col-md-6 text-center">
-                    <img src="https://via.placeholder.com/500x300" alt="App Preview" className="img-fluid rounded shadow" />
+                    <img src={website} alt="App Preview" className="img-fluid rounded shadow" />
                 </div>
             </section>
 

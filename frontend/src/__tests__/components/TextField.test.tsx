@@ -18,18 +18,18 @@ function TestFormWrapper(props: any) {
 }
 
 describe("TextField", () => {
-    test("Test 1: Renders label, input, and placeholder", () => {
+    test("Renders label, input, and placeholder", () => {
         render(<TestFormWrapper id="title" label="Title" placeholder="Enter title" required className="mb-3" />);
         expect(screen.getByLabelText(/title/i)).toBeInTheDocument();
         expect(screen.getByPlaceholderText("Enter title")).toBeInTheDocument();
     });
 
-    test("Test 2: Displays asterisk when required", () => {
+    test("Displays asterisk when required", () => {
         render(<TestFormWrapper id="title" label="Title" required />);
         expect(screen.getByText(/title \*/i)).toBeInTheDocument();
     });
 
-    test("Test 3: Shows validation error when left empty", async () => {
+    test("Shows validation error when left empty", async () => {
         const user = userEvent.setup();
         render(<TestFormWrapper id="title" label="Title" required />);
         await user.click(screen.getByRole("button", { name: /submit/i }));
@@ -37,7 +37,7 @@ describe("TextField", () => {
         expect(screen.getByText("Title is required")).toBeInTheDocument();
     });
 
-    test("Test 4: Removes error when field is filled", async () => {
+    test("Removes error when field is filled", async () => {
         const user = userEvent.setup();
         render(<TestFormWrapper id="title" label="Title" required />);
         const input = screen.getByRole("textbox");
@@ -51,7 +51,7 @@ describe("TextField", () => {
         expect(input).not.toHaveClass("is-invalid");
     });
 
-    test("Test 5: Applies custom className", () => {
+    test("Applies custom className", () => {
         render(<TestFormWrapper id="title" label="Title" className="custom-class" />);
         expect(screen.getByRole("textbox").closest("div")).toHaveClass("custom-class");
     });
